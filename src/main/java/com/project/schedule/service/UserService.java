@@ -6,7 +6,7 @@ import com.project.schedule.entity.User;
 import java.util.List;
 
 public interface UserService {
-    User createUser(User user);
+    UserResponseDto createUser(UserResponseDto dto);
     User getUserById(Long id);
 
     List<UserResponseDto> getAllUsers();

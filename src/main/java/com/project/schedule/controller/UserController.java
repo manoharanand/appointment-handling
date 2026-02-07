@@ -19,8 +19,8 @@ public class UserController {
 
 
     @PostMapping("/create")
-    public User createUser(@RequestBody User user) {
-        return userService.createUser(user);
+    public UserResponseDto createUser(@RequestBody UserResponseDto userDto) {
+        return userService.createUser(userDto);
     }
     //fetch all users
     @GetMapping("/fetchAll")

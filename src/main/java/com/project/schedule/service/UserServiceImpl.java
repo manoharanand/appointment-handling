@@ -4,6 +4,7 @@ import com.project.schedule.dto.UserResponseDto;
 import com.project.schedule.entity.User;
 import com.project.schedule.exception.ResourceNotFoundException;
 import com.project.schedule.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,15 +12,33 @@ import java.util.List;
 @Service
 public class UserServiceImpl implements UserService{
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
 
     @Override
-    public User createUser(User user) {
-        return userRepository.save(user);
+    public UserResponseDto createUser(UserResponseDto dto) {
+        User user = new User();
+        user.setUsername(dto.getUsername());
+        user.setEmail(dto.getEmail());
+
+        user.setPassword(passwordEncoder.encode(dto.getPassword()));
+        User savedUser =  userRepository.save(user);
+        return mapToResponseDto(savedUser);
+    }
+
+    private UserResponseDto mapToResponseDto(User user) {
+        UserResponseDto dto = new UserResponseDto();
+        dto.setUserId(user.getUserId());
+        dto.setUsername(user.getUsername());
+        dto.setEmail(user.getEmail());
+        dto.setPassword(user.getPassword());
+
+        return dto;
     }
 
     @Override
@@ -32,11 +51,7 @@ public class UserServiceImpl implements UserService{
     public List<UserResponseDto> getAllUsers() {
         return userRepository.findAll()
                 .stream()
-                .map(user -> new UserResponseDto(
-                        user.getUserId(),
-                        user.getUsername(),
-                        user.getEmail()
-                ))
+                .map(user -> new UserResponseDto())
                 .toList();
     }
 }

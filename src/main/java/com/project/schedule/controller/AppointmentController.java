@@ -47,11 +47,12 @@ public class AppointmentController {
         appointmentService.delete(id);
         return ResponseEntity.ok("Resource with id " + id + " deleted successfully");
     }
-
+    //create appointment for a user
     @PostMapping("api/users/{userId}/appointments")
     public ResponseEntity<AppointmentResponseDto> createAppointment(
             @PathVariable Long userId,
             @RequestBody AppointmentRequestDto request) {
+        System.out.println("create appointment method called");
         return ResponseEntity.ok(appointmentService.createAppointment(userId, request));
     }
 }
