@@ -13,7 +13,7 @@ public class JwtUtil {
             "very-very-very-very-secret-key-1234567890";
 
 
-    public String generateToken(Long userId) {
+    public static String generateToken(Long userId) {
         return Jwts.builder()
                 .subject(userId.toString())
                 .issuedAt(new Date())
@@ -24,7 +24,7 @@ public class JwtUtil {
                 .compact();
     }
 
-    public Long extractUserId(String token) {
+    public static Long parseToken(String token) {
         return Long.valueOf(
                 Jwts.parser()
                         .verifyWith(Keys.hmacShaKeyFor(SECRET.getBytes()))

@@ -7,11 +7,14 @@ import com.project.schedule.entity.User;
 import com.project.schedule.exception.ResourceNotFoundException;
 import com.project.schedule.repository.AppointmentRepository;
 import com.project.schedule.repository.UserRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
+@Slf4j
 @Service
 public class AppointmentServiceImpl implements AppointmentService{
     private final AppointmentRepository appointmentRepository;
@@ -25,7 +28,12 @@ public class AppointmentServiceImpl implements AppointmentService{
 
     @Override
     public Appointment create(Appointment appointment) {
-        return appointmentRepository.save(appointment);
+        Optional<User> user = Optional.ofNullable(userRepository.findByEmail(appointment.getUser().getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found exception")));
+        appointment.setUser(user.get());
+        Appointment saveAppointment = appointmentRepository.save(appointment);
+        log.info("savedAppointment: {}", saveAppointment);
+        return saveAppointment;
     }
 
     @Override

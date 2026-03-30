@@ -7,6 +7,7 @@ import com.project.schedule.entity.User;
 import com.project.schedule.service.AppointmentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -31,9 +32,11 @@ public class AppointmentController {
         return ResponseEntity.ok(appointmentService.getUpcomingAppointments(id));
     }
 
-    @PostMapping("/api/appointments")
-    public Appointment create(@RequestBody Appointment appointment) {
-        return appointmentService.create(appointment);
+    @PostMapping("/api/appointments/create")
+    public ResponseEntity<Appointment> create(@RequestBody Appointment appointment) {
+        System.out.println("create appoinement breakpoint");
+        Appointment savedAppointment = appointmentService.create(appointment);
+        return new ResponseEntity<>(savedAppointment, HttpStatus.CREATED);
     }
 
     @PutMapping("/api/appointments/{id}")
