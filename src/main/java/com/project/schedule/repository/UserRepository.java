@@ -1,5 +1,6 @@
 package com.project.schedule.repository;
 
+import com.project.schedule.entity.Role;
 import com.project.schedule.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,5 +10,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     Optional<User> findByUsername(String userName);
     Optional<User> findByEmail(String email);
+
+    boolean existsByRole(Role role);
 
 }

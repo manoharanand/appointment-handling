@@ -9,10 +9,12 @@ public class UserResponseDto {
     private String email;
     private String password;
 
-//    public UserResponseDto(Long userId, String username, String email, String password) {
+
+//    public UserResponseDto() {
 //        this.userId = userId;
 //        this.username = username;
 //        this.email = email;
 //        this.password = password;
 //    }
+
 }

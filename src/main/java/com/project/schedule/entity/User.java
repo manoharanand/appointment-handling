@@ -15,7 +15,10 @@ public class User {
     private String username;
     private String email;
     private String password;
-//
-//    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-//    private List<Appointment> appointments;
+
+    @Enumerated(EnumType.STRING)
+    private Role role = Role.USER;
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<Appointment> appointments;
 }

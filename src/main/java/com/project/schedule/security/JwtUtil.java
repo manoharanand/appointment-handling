@@ -1,6 +1,8 @@
 package com.project.schedule.security;
 
+import com.project.schedule.entity.Role;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Component;
 
@@ -13,9 +15,10 @@ public class JwtUtil {
             "very-very-very-very-secret-key-1234567890";
 
 
-    public static String generateToken(Long userId) {
+    public static String generateToken(Long userId, Role role) {
         return Jwts.builder()
                 .subject(userId.toString())
+                .claim("role", role == null ? Role.USER.name() : role.name())
                 .issuedAt(new Date())
                 .expiration(
                         new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24)
@@ -25,13 +28,14 @@ public class JwtUtil {
     }
 
     public static Long parseToken(String token) {
-        return Long.valueOf(
-                Jwts.parser()
-                        .verifyWith(Keys.hmacShaKeyFor(SECRET.getBytes()))
-                        .build()
-                        .parseSignedClaims(token)
-                        .getPayload()
-                        .getSubject()
-        );
+        return Long.valueOf(parseClaims(token).getSubject());
+    }
+
+    public static Claims parseClaims(String token) {
+        return Jwts.parser()
+                .verifyWith(Keys.hmacShaKeyFor(SECRET.getBytes()))
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 }

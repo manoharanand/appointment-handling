@@ -7,8 +7,11 @@ import com.project.schedule.entity.User;
 import com.project.schedule.exception.ResourceNotFoundException;
 import com.project.schedule.repository.AppointmentRepository;
 import com.project.schedule.repository.UserRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -26,15 +29,16 @@ public class AppointmentServiceImpl implements AppointmentService{
         this.userRepository = userRepository;
     }
 
-    @Override
     public Appointment create(Appointment appointment) {
         Optional<User> user = Optional.ofNullable(userRepository.findByEmail(appointment.getUser().getEmail())
                 .orElseThrow(() -> new RuntimeException("User not found exception")));
         appointment.setUser(user.get());
         Appointment saveAppointment = appointmentRepository.save(appointment);
-        log.info("savedAppointment: {}", saveAppointment);
+//        log.info("savedAppointment: {}", saveAppointment);
         return saveAppointment;
     }
+
+
 
     @Override
     public List<Appointment> getAll() {
@@ -85,22 +89,29 @@ public AppointmentResponseDto createAppointment(Long userId, AppointmentRequestD
 
     @Override
     public List<AppointmentResponseDto> getUpcomingAppointments(Long userId) {
+        //check userId availability
+        if (!userRepository.existsById(userId)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User id not found");
+        }
+        System.out.println("Service method executed");
         List<Appointment> appointments = appointmentRepository.findByUser_UserIdAndAppointmentDateGreaterThanEqual(
                 userId, LocalDate.now());
+
+//        List<Appointment> appointments = appointmentRepository.findByUser_UserId(userId);
         return appointments.stream()
                 .map(this::mapToResponseDto)
                 .toList();
     }
 
     private AppointmentResponseDto mapToResponseDto(Appointment appointment) {
-    AppointmentResponseDto dto = new AppointmentResponseDto();
-    dto.setId(appointment.getId());
-    dto.setAppointeeName(appointment.getAppointeeName());
-    dto.setAddress(appointment.getAddress());
-    dto.setAppointmentDate(appointment.getAppointmentDate());
-    dto.setAppointmentTime(appointment.getAppointmentTime());
-    dto.setActive(appointment.isActive());
-    return dto;
+        AppointmentResponseDto dto = new AppointmentResponseDto();
+        dto.setId(appointment.getId());
+        dto.setAppointeeName(appointment.getAppointeeName());
+        dto.setAddress(appointment.getAddress());
+        dto.setAppointmentDate(appointment.getAppointmentDate());
+        dto.setAppointmentTime(appointment.getAppointmentTime());
+        dto.setActive(appointment.isActive());
+        return dto;
 }
 
 }

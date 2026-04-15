@@ -11,6 +11,4 @@ public class AppointmentRequestDto {
     private String address;
     private LocalDate appointmentDate;
     private LocalTime appointmentTime;
-
-
 }

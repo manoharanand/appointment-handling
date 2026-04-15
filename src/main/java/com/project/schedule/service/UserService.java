@@ -10,4 +10,6 @@ public interface UserService {
     User getUserById(Long id);
 
     List<UserResponseDto> getAllUsers();
+
+    void deleteUser(Long id);
 }

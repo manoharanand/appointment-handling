@@ -7,7 +7,7 @@ import com.project.schedule.entity.Appointment;
 import java.util.List;
 
 public interface AppointmentService {
-    Appointment create(Appointment appointment);
+//    Appointment createAppointment(Appointment appointment);
 
     List<Appointment> getAll();
 

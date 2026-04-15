@@ -28,7 +28,7 @@ public class AuthServiceImpl implements AuthService{
             throw new BadCredentialsException("Invalid email or password");
         }
 
-        String token = jwtUtil.generateToken(user.getUserId());
+        String token = jwtUtil.generateToken(user.getUserId(), user.getRole());
 
         LoginResponseDto response = new LoginResponseDto();
         response.setToken(token);

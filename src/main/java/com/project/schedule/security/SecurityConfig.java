@@ -2,7 +2,6 @@ package com.project.schedule.security;
 
 import com.project.schedule.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -33,8 +32,11 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/users/create").permitAll()// Login/Signup open
-                        .requestMatchers("/api/users/fetchAll").permitAll() // Role-based access
+                        .requestMatchers("/api/appointments/**").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/users/*/appointments").hasAnyRole("USER", "ADMIN")
+                        .requestMatchers("/api/users/create").permitAll()
+                        .requestMatchers("/api/users/fetchAll").hasRole("ADMIN")
+                        .requestMatchers("/api/users/delete/{id}").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 ).addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 

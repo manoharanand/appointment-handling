@@ -32,10 +32,10 @@ public class AppointmentController {
         return ResponseEntity.ok(appointmentService.getUpcomingAppointments(id));
     }
 
-    @PostMapping("/api/appointments/create")
-    public ResponseEntity<Appointment> create(@RequestBody Appointment appointment) {
+    @PostMapping("/api/appointments/{id}/create")
+    public ResponseEntity<AppointmentResponseDto> createAppointment(@PathVariable("id") Long userId,@RequestBody AppointmentRequestDto appointment) {
         System.out.println("create appoinement breakpoint");
-        Appointment savedAppointment = appointmentService.create(appointment);
+        AppointmentResponseDto savedAppointment = appointmentService.createAppointment(userId, appointment);
         return new ResponseEntity<>(savedAppointment, HttpStatus.CREATED);
     }
 
@@ -51,11 +51,11 @@ public class AppointmentController {
         return ResponseEntity.ok("Resource with id " + id + " deleted successfully");
     }
     //create appointment for a user
-    @PostMapping("api/users/{userId}/appointments")
-    public ResponseEntity<AppointmentResponseDto> createAppointment(
-            @PathVariable Long userId,
-            @RequestBody AppointmentRequestDto request) {
-        System.out.println("create appointment method called");
-        return ResponseEntity.ok(appointmentService.createAppointment(userId, request));
-    }
+//    @PostMapping("api/users/{userId}/appointments")
+//    public ResponseEntity<AppointmentResponseDto> createAppointment(
+//            @PathVariable Long userId,
+//            @RequestBody AppointmentRequestDto request) {
+//        System.out.println("create appointment method called");
+//        return ResponseEntity.ok(appointmentService.createAppointment(userId, request));
+//    }
 }

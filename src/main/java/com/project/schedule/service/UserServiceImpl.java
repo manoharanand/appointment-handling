@@ -51,7 +51,13 @@ public class UserServiceImpl implements UserService{
     public List<UserResponseDto> getAllUsers() {
         return userRepository.findAll()
                 .stream()
-                .map(user -> new UserResponseDto())
+                .map(this::mapToResponseDto)
                 .toList();
+    }
+
+    @Override
+    public void deleteUser(Long id) {
+        userRepository.delete(getUserById(id));
+
     }
 }
